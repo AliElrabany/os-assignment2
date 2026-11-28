@@ -1,0 +1,33 @@
+CSE233 Assignment 2 — Lab 5
+
+1. GCC Setup
+I installed GCC and Make on Ubuntu using sudo apt install build-essential.
+GCC turns the C files into programs that I can run from the terminal.
+
+2. process_creation.c
+This program uses fork() to create a child process. fork() returns 0 in the child and the child's PID in the parent.
+The parent and the child each use getpid() to print their own PID. If fork() fails, the program prints an error message.
+
+3. file1.c
+This file defines the hello() function.
+When hello() runs, it prints "Hello from file1!".
+
+4. file2.c
+This file contains main(), where the program starts. main() calls hello().
+I built it with file1.c because file1.c contains the code for hello().
+
+5. simple_program.c
+This program prints "This is a simple program."
+I used ldd ./simple_program to see which shared libraries the program needs.
+
+6. Linker
+The linker joins the compiled files to make one program.
+In this example, it connects the call to hello() in file2.c to the function in file1.c.
+
+7. Loader
+The loader puts the program into memory so it can run.
+The dynamic loader loads the shared libraries the program needs.
+
+8. Makefile
+The Makefile tells make which C files and GCC commands to use for each program.
+I used make -B to build all three programs again. Each GCC command starts with a Tab.
